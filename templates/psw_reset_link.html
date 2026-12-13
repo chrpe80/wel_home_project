@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Begär återställningslänk{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <div class="row">
+            <div class="col col-md-1 col-lg-2 col-xl-3 d-none d-md-block"></div>
+            <div class="col">
+                <h1 class="display-5 mb-3">Begär återställningslänk</h1>
+            </div>
+            <div class="col col-md-1 col-lg-2 col-xl-3 d-none d-md-block"></div>
+        </div>
+
+        <div class="row">
+            <div class="col col-md-1 col-lg-2 col-xl-3 d-none d-md-block"></div>
+            <div class="col">
+                {% for message in get_flashed_messages() %}
+                    <div class="alert alert-info" role="alert">{{ message }}</div>
+                {% endfor %}
+
+                <form method="post" action="{{ url_for('psw_reset_link') }}">
+                    <div class="mb-3">
+                        <label class="form-label" for="username">Användarnamn</label>
+                        <input class="form-control" type="text" id="username" name="username" required/>
+                    </div>
+
+                    <div class="ps-1 mb-0">
+                        <input class="btn btn-lg btn-primary" type="submit" value="Skicka"/>
+                    </div>
+                </form>
+            </div>
+            <div class="col col-md-1 col-lg-2 col-xl-3 d-none d-md-block"></div>
+        </div>
+    </div>
+{% endblock %}

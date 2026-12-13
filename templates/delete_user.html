@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Ta bort användare{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <div class="row">
+            <div class="col col-md-1 col-lg-2 col-xl-3 d-none d-md-block"></div>
+            <div class="col">
+                <h1 class="display-5 mb-3">Ta bort användare</h1>
+            </div>
+            <div class="col col-md-1 col-lg-2 col-xl-3 d-none d-md-block"></div>
+        </div>
+
+        <div class="row">
+            <div class="col col-md-1 col-lg-2 col-xl-3 d-none d-md-block"></div>
+            <div class="col">
+
+                {% for message in get_flashed_messages() %}
+                    <div class="alert alert-info" role="alert">{{ message }}</div>
+                {% endfor %}
+
+                <form method="post" action="{{ url_for('delete_user') }}">
+
+                    <div class="mb-4">
+                        <label class="form-label" for="username">Välj användare</label>
+                        <select class="form-select" name="username" id="username">
+                            <option value="" selected disabled>Välj användare</option>
+
+                            {% for fname, lname, username in all_users %}
+                                <option value="{{ username }}">
+                                    {{ fname }} {{ lname }}
+                                </option>
+                            {% endfor %}
+
+                        </select>
+                    </div>
+
+                    <div class="ps-1 mb-0">
+                        <input class="btn btn-lg btn-danger" type="submit" value="Ta bort användare"/>
+                    </div>
+
+                </form>
+            </div>
+            <div class="col col-md-1 col-lg-2 col-xl-3 d-none d-md-block"></div>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Återställ lösenord{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <div class="row">
+            <div class="col col-md-1 col-lg-2 col-xl-3 d-none d-md-block"></div>
+            <div class="col">
+                <h1 class="display-5 mb-3">Återställ lösenord</h1>
+            </div>
+            <div class="col col-md-1 col-lg-2 col-xl-3 d-none d-md-block"></div>
+        </div>
+
+        <div class="row">
+            <div class="col col-md-1 col-lg-2 col-xl-3 d-none d-md-block"></div>
+            <div class="col">
+
+                {% for message in get_flashed_messages() %}
+                    <div class="alert alert-info" role="alert">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+
+                <form method="post">
+                    <div class="mb-3">
+                        <label class="form-label" for="password">Nytt lösenord</label>
+                        <input class="form-control" type="text" id="password" name="password"/>
+                    </div>
+
+                    <div class="ps-1 mb-0">
+                        <input class="btn btn-lg btn-primary" type="submit" value="Återställ lösenord"/>
+                    </div>
+                </form>
+
+            </div>
+            <div class="col col-md-1 col-lg-2 col-xl-3 d-none d-md-block"></div>
+        </div>
+    </div>
+{% endblock %}
